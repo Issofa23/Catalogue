@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Produits.MVC</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Produits.MVC.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav b-2w9yzxp1di class="site-header sticky-top py-1">
+            <div b-2w9yzxp1di class="container d-flex flex-column flex-md-row justify-content-between">
+
+                <a asp-action="Index" class="py-2 d-none d-md-inline-block">Catalogue de produits</a>
+
+                <a asp-action="Create" class="py-2 d-none d-md-inline-block">Ajouter un produit</a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; TP1 POO III 
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

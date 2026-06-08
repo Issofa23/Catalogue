@@ -1,0 +1,32 @@
+﻿@model Produits.MVC.Models.Produit
+
+@{
+    ViewData["Title"] = "Delete";
+}
+
+<h3>Voulez-vous vraiment supprimer le produit ci-dessous?</h3>
+<hr />
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<section class="jumbotron text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <img class="card-img-top" src="/images/@Model.Image" data-src="holder.js/100px225?theme=thumb&bg=55595c&fg=eceeef&text=Thumbnail" alt="@Model.Nom">
+            </div>
+            <div class="col-md-7">
+                <h1 class="jumbotron-heading">@Html.DisplayFor(model => model.Nom)</h1>
+                <p class="lead text-muted">@Html.DisplayFor(model => model.Description)</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<div>
+   
+    <form asp-action="Delete" method="post">
+        <input type="submit" value="Supprimer" class="btn btn-danger" /> |
+        <button class="btn btn-outline-secondary" type="button" onclick="location.href='@Url.Action("Index")'">Liste des produits</button>
+    </form>
+</div>
